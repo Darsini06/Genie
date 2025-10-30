@@ -1,11 +1,17 @@
-import { cn } from "@/lib/utils";
-import { ReactNode } from "react";
+import React from "react";
+import { cn } from "../lib/utils";
 
 interface WrapperProps {
-    children: ReactNode;
-    className?: string;
+  children: React.ReactNode;
+  className?: string;
 }
 
-export default function Wrapper({ children, className }: WrapperProps) {
-    return <div className={cn(`max-w-[1440px] w-[95%]  mx-auto `, className)}>{children}</div>;
-}
+const Wrapper: React.FC<WrapperProps> = ({ children, className }) => {
+  return (
+    <div className={cn("max-w-[1440px] w-[95%] mx-auto", className)}>
+      {children}
+    </div>
+  );
+};
+
+export default Wrapper;

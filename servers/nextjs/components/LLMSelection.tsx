@@ -12,7 +12,7 @@ import {
   CommandList,
 } from "./ui/command";
 import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
-import { cn } from "@/lib/utils";
+import { cn } from "../lib/utils";
 import OpenAIConfig from "./OpenAIConfig";
 import GoogleConfig from "./GoogleConfig";
 import AnthropicConfig from "./AnthropicConfig";
@@ -21,9 +21,9 @@ import CustomConfig from "./CustomConfig";
 import {
   updateLLMConfig,
   changeProvider as changeProviderUtil,
-} from "@/utils/providerUtils";
-import { IMAGE_PROVIDERS, LLM_PROVIDERS } from "@/utils/providerConstants";
-import { LLMConfig } from "@/types/llm_config";
+} from "../utils/providerUtils";
+import { IMAGE_PROVIDERS, LLM_PROVIDERS } from "../utils/providerConstants";
+import { LLMConfig } from "../types/llm_config";
 
 // Button state interface
 interface ButtonState {

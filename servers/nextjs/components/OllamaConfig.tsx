@@ -1,4 +1,3 @@
-"use client";
 import { useState, useEffect } from "react";
 import { Check, ChevronsUpDown, Loader2 } from "lucide-react";
 import { Button } from "./ui/button";
@@ -11,7 +10,7 @@ import {
   CommandList,
 } from "./ui/command";
 import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
-import { cn } from "@/lib/utils";
+import { cn } from "../lib/utils";
 import { Switch } from "./ui/switch";
 import { toast } from "sonner";
 

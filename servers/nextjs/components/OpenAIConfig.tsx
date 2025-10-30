@@ -11,7 +11,7 @@ import {
   CommandList,
 } from "./ui/command";
 import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
-import { cn } from "@/lib/utils";
+import { cn } from "../lib/utils";
 import { toast } from "sonner";
 import { Switch } from "./ui/switch";
 

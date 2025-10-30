@@ -1,19 +1,17 @@
 "use client";
 import { useState, useEffect, useMemo } from "react";
-import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { Loader2, Download, CheckCircle } from "lucide-react";
 import { useSelector } from "react-redux";
-import { RootState } from "@/store/store";
-import { handleSaveLLMConfig } from "@/utils/storeHelpers";
+import { RootState } from "../store/store";
+import { handleSaveLLMConfig } from "../utils/storeHelpers";
 import LLMProviderSelection from "./LLMSelection";
 import {
   checkIfSelectedOllamaModelIsPulled,
   pullOllamaModel,
-} from "@/utils/providerUtils";
-import { LLMConfig } from "@/types/llm_config";
-import { trackEvent, MixpanelEvent } from "@/utils/mixpanel";
-import { usePathname } from "next/navigation";
+} from "../utils/providerUtils";
+import { LLMConfig } from "../types/llm_config";
+import { trackEvent, MixpanelEvent } from "../utils/mixpanel";
 
 // Button state interface
 interface ButtonState {
@@ -26,8 +24,7 @@ interface ButtonState {
 }
 
 export default function Home() {
-  const router = useRouter();
-  const pathname = usePathname();
+  const pathname = typeof window !== 'undefined' ? window.location.pathname : "";
   const config = useSelector((state: RootState) => state.userConfig);
   const [llmConfig, setLlmConfig] = useState<LLMConfig>(config.llm_config);
 
@@ -86,7 +83,7 @@ export default function Home() {
       }));
       // Track navigation from -> to
       trackEvent(MixpanelEvent.Navigation, { from: pathname, to: "/upload" });
-      router.push("/upload");
+      window.location.href = "/upload";
     } catch (error) {
       toast.info(error instanceof Error ? error.message : "Failed to save configuration");
       setButtonState(prev => ({
@@ -133,9 +130,9 @@ export default function Home() {
 
   useEffect(() => {
     if (!canChangeKeys) {
-      router.push("/upload");
+      window.location.href = "/upload";
     }
-  }, [canChangeKeys, router]);
+  }, [canChangeKeys]);
 
   if (!canChangeKeys) {
     return null;
